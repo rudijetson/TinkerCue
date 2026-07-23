@@ -1,6 +1,6 @@
 import XCTest
 
-final class ReviewReadyUITests: XCTestCase {
+final class TinkerCueUITests: XCTestCase {
     override func setUpWithError() throws {
         continueAfterFailure = false
         XCUIDevice.shared.orientation = .portrait

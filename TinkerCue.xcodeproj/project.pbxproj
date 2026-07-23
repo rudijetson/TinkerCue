@@ -7,7 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		E10000000000000000000001 /* ReviewReadyApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = D10000000000000000000001 /* ReviewReadyApp.swift */; };
+		E10000000000000000000001 /* TinkerCueApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = D10000000000000000000001 /* TinkerCueApp.swift */; };
 		E10000000000000000000002 /* ReviewModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = D10000000000000000000002 /* ReviewModels.swift */; };
 		E10000000000000000000003 /* ReviewTriageEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = D10000000000000000000003 /* ReviewTriageEngine.swift */; };
 		E10000000000000000000004 /* ReviewStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = D10000000000000000000004 /* ReviewStore.swift */; };
@@ -22,7 +22,7 @@
 		E1000000000000000000000D /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = D1000000000000000000000D /* Assets.xcassets */; };
 		E1000000000000000000000E /* ReviewTriageEngineTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1000000000000000000000E /* ReviewTriageEngineTests.swift */; };
 		E1000000000000000000000F /* StudentPortalView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1000000000000000000000F /* StudentPortalView.swift */; };
-		E10000000000000000000010 /* ReviewReadyUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D10000000000000000000010 /* ReviewReadyUITests.swift */; };
+		E10000000000000000000010 /* TinkerCueUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D10000000000000000000010 /* TinkerCueUITests.swift */; };
 		E10000000000000000000011 /* RubricModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = D10000000000000000000011 /* RubricModels.swift */; };
 		E10000000000000000000012 /* AssignmentBriefView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D10000000000000000000012 /* AssignmentBriefView.swift */; };
 		E10000000000000000000013 /* RubricAssessmentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D10000000000000000000013 /* RubricAssessmentView.swift */; };
@@ -41,19 +41,19 @@
 			containerPortal = B10000000000000000000001 /* Project object */;
 			proxyType = 1;
 			remoteGlobalIDString = A10000000000000000000001;
-			remoteInfo = ReviewReady;
+			remoteInfo = TinkerCue;
 		};
 		A40000000000000000000003 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = B10000000000000000000001 /* Project object */;
 			proxyType = 1;
 			remoteGlobalIDString = A10000000000000000000001;
-			remoteInfo = ReviewReady;
+			remoteInfo = TinkerCue;
 		};
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
-		D10000000000000000000001 /* ReviewReadyApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReviewReadyApp.swift; sourceTree = "<group>"; };
+		D10000000000000000000001 /* TinkerCueApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TinkerCueApp.swift; sourceTree = "<group>"; };
 		D10000000000000000000002 /* ReviewModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReviewModels.swift; sourceTree = "<group>"; };
 		D10000000000000000000003 /* ReviewTriageEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReviewTriageEngine.swift; sourceTree = "<group>"; };
 		D10000000000000000000004 /* ReviewStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReviewStore.swift; sourceTree = "<group>"; };
@@ -68,7 +68,7 @@
 		D1000000000000000000000D /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		D1000000000000000000000E /* ReviewTriageEngineTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReviewTriageEngineTests.swift; sourceTree = "<group>"; };
 		D1000000000000000000000F /* StudentPortalView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StudentPortalView.swift; sourceTree = "<group>"; };
-		D10000000000000000000010 /* ReviewReadyUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReviewReadyUITests.swift; sourceTree = "<group>"; };
+		D10000000000000000000010 /* TinkerCueUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TinkerCueUITests.swift; sourceTree = "<group>"; };
 		D10000000000000000000011 /* RubricModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RubricModels.swift; sourceTree = "<group>"; };
 		D10000000000000000000012 /* AssignmentBriefView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AssignmentBriefView.swift; sourceTree = "<group>"; };
 		D10000000000000000000013 /* RubricAssessmentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RubricAssessmentView.swift; sourceTree = "<group>"; };
@@ -79,9 +79,9 @@
 		D10000000000000000000018 /* ComponentReviewWorkspace.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ComponentReviewWorkspace.swift; sourceTree = "<group>"; };
 		D10000000000000000000019 /* FeedbackViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedbackViews.swift; sourceTree = "<group>"; };
 		D1000000000000000000001A /* FeedbackWorkflowTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedbackWorkflowTests.swift; sourceTree = "<group>"; };
-		D20000000000000000000001 /* ReviewReady.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ReviewReady.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		D20000000000000000000002 /* ReviewReadyTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = ReviewReadyTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
-		D20000000000000000000003 /* ReviewReadyUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = ReviewReadyUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		D20000000000000000000001 /* TinkerCue.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = TinkerCue.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		D20000000000000000000002 /* TinkerCueTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = TinkerCueTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		D20000000000000000000003 /* TinkerCueUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = TinkerCueUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -112,9 +112,9 @@
 		C10000000000000000000001 = {
 			isa = PBXGroup;
 			children = (
-				C10000000000000000000003 /* ReviewReady */,
-				C10000000000000000000008 /* ReviewReadyTests */,
-				C10000000000000000000009 /* ReviewReadyUITests */,
+				C10000000000000000000003 /* TinkerCue */,
+				C10000000000000000000008 /* TinkerCueTests */,
+				C10000000000000000000009 /* TinkerCueUITests */,
 				C10000000000000000000002 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -122,24 +122,24 @@
 		C10000000000000000000002 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				D20000000000000000000001 /* ReviewReady.app */,
-				D20000000000000000000002 /* ReviewReadyTests.xctest */,
-				D20000000000000000000003 /* ReviewReadyUITests.xctest */,
+				D20000000000000000000001 /* TinkerCue.app */,
+				D20000000000000000000002 /* TinkerCueTests.xctest */,
+				D20000000000000000000003 /* TinkerCueUITests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
 		};
-		C10000000000000000000003 /* ReviewReady */ = {
+		C10000000000000000000003 /* TinkerCue */ = {
 			isa = PBXGroup;
 			children = (
-				D10000000000000000000001 /* ReviewReadyApp.swift */,
+				D10000000000000000000001 /* TinkerCueApp.swift */,
 				C10000000000000000000004 /* Models */,
 				C10000000000000000000005 /* Services */,
 				C10000000000000000000006 /* Data */,
 				C10000000000000000000007 /* Views */,
 				D1000000000000000000000D /* Assets.xcassets */,
 			);
-			path = ReviewReady;
+			path = TinkerCue;
 			sourceTree = "<group>";
 		};
 		C10000000000000000000004 /* Models */ = {
@@ -190,30 +190,30 @@
 			path = Views;
 			sourceTree = "<group>";
 		};
-		C10000000000000000000008 /* ReviewReadyTests */ = {
+		C10000000000000000000008 /* TinkerCueTests */ = {
 			isa = PBXGroup;
 			children = (
 				D1000000000000000000000E /* ReviewTriageEngineTests.swift */,
 				D10000000000000000000014 /* RubricAssessmentTests.swift */,
 				D1000000000000000000001A /* FeedbackWorkflowTests.swift */,
 			);
-			path = ReviewReadyTests;
+			path = TinkerCueTests;
 			sourceTree = "<group>";
 		};
-		C10000000000000000000009 /* ReviewReadyUITests */ = {
+		C10000000000000000000009 /* TinkerCueUITests */ = {
 			isa = PBXGroup;
 			children = (
-				D10000000000000000000010 /* ReviewReadyUITests.swift */,
+				D10000000000000000000010 /* TinkerCueUITests.swift */,
 			);
-			path = ReviewReadyUITests;
+			path = TinkerCueUITests;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		A10000000000000000000001 /* ReviewReady */ = {
+		A10000000000000000000001 /* TinkerCue */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = F30000000000000000000002 /* Build configuration list for PBXNativeTarget "ReviewReady" */;
+			buildConfigurationList = F30000000000000000000002 /* Build configuration list for PBXNativeTarget "TinkerCue" */;
 			buildPhases = (
 				A20000000000000000000001 /* Sources */,
 				A30000000000000000000001 /* Frameworks */,
@@ -223,14 +223,14 @@
 			);
 			dependencies = (
 			);
-			name = ReviewReady;
-			productName = ReviewReady;
-			productReference = D20000000000000000000001 /* ReviewReady.app */;
+			name = TinkerCue;
+			productName = TinkerCue;
+			productReference = D20000000000000000000001 /* TinkerCue.app */;
 			productType = "com.apple.product-type.application";
 		};
-		A10000000000000000000002 /* ReviewReadyTests */ = {
+		A10000000000000000000002 /* TinkerCueTests */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = F30000000000000000000003 /* Build configuration list for PBXNativeTarget "ReviewReadyTests" */;
+			buildConfigurationList = F30000000000000000000003 /* Build configuration list for PBXNativeTarget "TinkerCueTests" */;
 			buildPhases = (
 				A20000000000000000000002 /* Sources */,
 				A30000000000000000000002 /* Frameworks */,
@@ -240,14 +240,14 @@
 			dependencies = (
 				A40000000000000000000002 /* PBXTargetDependency */,
 			);
-			name = ReviewReadyTests;
-			productName = ReviewReadyTests;
-			productReference = D20000000000000000000002 /* ReviewReadyTests.xctest */;
+			name = TinkerCueTests;
+			productName = TinkerCueTests;
+			productReference = D20000000000000000000002 /* TinkerCueTests.xctest */;
 			productType = "com.apple.product-type.bundle.unit-test";
 		};
-		A10000000000000000000003 /* ReviewReadyUITests */ = {
+		A10000000000000000000003 /* TinkerCueUITests */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = F30000000000000000000004 /* Build configuration list for PBXNativeTarget "ReviewReadyUITests" */;
+			buildConfigurationList = F30000000000000000000004 /* Build configuration list for PBXNativeTarget "TinkerCueUITests" */;
 			buildPhases = (
 				A20000000000000000000004 /* Sources */,
 				A30000000000000000000003 /* Frameworks */,
@@ -257,9 +257,9 @@
 			dependencies = (
 				A40000000000000000000004 /* PBXTargetDependency */,
 			);
-			name = ReviewReadyUITests;
-			productName = ReviewReadyUITests;
-			productReference = D20000000000000000000003 /* ReviewReadyUITests.xctest */;
+			name = TinkerCueUITests;
+			productName = TinkerCueUITests;
+			productReference = D20000000000000000000003 /* TinkerCueUITests.xctest */;
 			productType = "com.apple.product-type.bundle.ui-testing";
 		};
 /* End PBXNativeTarget section */
@@ -285,7 +285,7 @@
 					};
 				};
 			};
-			buildConfigurationList = F30000000000000000000001 /* Build configuration list for PBXProject "ReviewReady" */;
+			buildConfigurationList = F30000000000000000000001 /* Build configuration list for PBXProject "TinkerCue" */;
 			compatibilityVersion = "Xcode 14.0";
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
@@ -298,9 +298,9 @@
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				A10000000000000000000001 /* ReviewReady */,
-				A10000000000000000000002 /* ReviewReadyTests */,
-				A10000000000000000000003 /* ReviewReadyUITests */,
+				A10000000000000000000001 /* TinkerCue */,
+				A10000000000000000000002 /* TinkerCueTests */,
+				A10000000000000000000003 /* TinkerCueUITests */,
 			);
 		};
 /* End PBXProject section */
@@ -321,7 +321,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				E10000000000000000000001 /* ReviewReadyApp.swift in Sources */,
+				E10000000000000000000001 /* TinkerCueApp.swift in Sources */,
 				E10000000000000000000002 /* ReviewModels.swift in Sources */,
 				E10000000000000000000011 /* RubricModels.swift in Sources */,
 				E10000000000000000000017 /* FeedbackModels.swift in Sources */,
@@ -359,7 +359,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				E10000000000000000000010 /* ReviewReadyUITests.swift in Sources */,
+				E10000000000000000000010 /* TinkerCueUITests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -368,12 +368,12 @@
 /* Begin PBXTargetDependency section */
 		A40000000000000000000002 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
-			target = A10000000000000000000001 /* ReviewReady */;
+			target = A10000000000000000000001 /* TinkerCue */;
 			targetProxy = A40000000000000000000001 /* PBXContainerItemProxy */;
 		};
 		A40000000000000000000004 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
-			target = A10000000000000000000001 /* ReviewReady */;
+			target = A10000000000000000000001 /* TinkerCue */;
 			targetProxy = A40000000000000000000003 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
@@ -503,7 +503,7 @@
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.communitylearning.reviewready;
+				PRODUCT_BUNDLE_IDENTIFIER = com.communitylearning.tinkercue;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx";
@@ -530,7 +530,7 @@
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.communitylearning.reviewready;
+				PRODUCT_BUNDLE_IDENTIFIER = com.communitylearning.tinkercue;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx";
@@ -550,13 +550,13 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.communitylearning.reviewready.tests;
+				PRODUCT_BUNDLE_IDENTIFIER = com.communitylearning.tinkercue.tests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/ReviewReady.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/ReviewReady";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/TinkerCue.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/TinkerCue";
 		};
 			name = Debug;
 		};
@@ -569,13 +569,13 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.communitylearning.reviewready.tests;
+				PRODUCT_BUNDLE_IDENTIFIER = com.communitylearning.tinkercue.tests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/ReviewReady.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/ReviewReady";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/TinkerCue.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/TinkerCue";
 			};
 			name = Release;
 		};
@@ -587,13 +587,13 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.communitylearning.reviewready.ui-tests;
+				PRODUCT_BUNDLE_IDENTIFIER = com.communitylearning.tinkercue.ui-tests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_TARGET_NAME = ReviewReady;
+				TEST_TARGET_NAME = TinkerCue;
 			};
 			name = Debug;
 		};
@@ -605,20 +605,20 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.communitylearning.reviewready.ui-tests;
+				PRODUCT_BUNDLE_IDENTIFIER = com.communitylearning.tinkercue.ui-tests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_TARGET_NAME = ReviewReady;
+				TEST_TARGET_NAME = TinkerCue;
 			};
 			name = Release;
 		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		F30000000000000000000001 /* Build configuration list for PBXProject "ReviewReady" */ = {
+		F30000000000000000000001 /* Build configuration list for PBXProject "TinkerCue" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				F10000000000000000000001 /* Debug */,
@@ -627,7 +627,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		F30000000000000000000002 /* Build configuration list for PBXNativeTarget "ReviewReady" */ = {
+		F30000000000000000000002 /* Build configuration list for PBXNativeTarget "TinkerCue" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				F20000000000000000000001 /* Debug */,
@@ -636,7 +636,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		F30000000000000000000003 /* Build configuration list for PBXNativeTarget "ReviewReadyTests" */ = {
+		F30000000000000000000003 /* Build configuration list for PBXNativeTarget "TinkerCueTests" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				F20000000000000000000003 /* Debug */,
@@ -645,7 +645,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		F30000000000000000000004 /* Build configuration list for PBXNativeTarget "ReviewReadyUITests" */ = {
+		F30000000000000000000004 /* Build configuration list for PBXNativeTarget "TinkerCueUITests" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				F20000000000000000000005 /* Debug */,

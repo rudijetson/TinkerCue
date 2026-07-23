@@ -1,52 +1,121 @@
 # TinkerCue
 
-TinkerCue is a SwiftUI prototype for weekend robotics instructors who need to organize student lab write-ups before the next class. It reduces administrative sorting while keeping academic decisions with instructors.
+[![Apple Platform CI](https://github.com/rudijetson/TinkerCue/actions/workflows/apple-platform-ci.yml/badge.svg)](https://github.com/rudijetson/TinkerCue/actions/workflows/apple-platform-ci.yml)
+[![MIT License](https://img.shields.io/badge/license-MIT-177A73.svg)](LICENSE)
+[![iOS 17+](https://img.shields.io/badge/iOS-17%2B-142B47.svg)](https://developer.apple.com/ios/)
 
-The bundled dummy data includes three instructor cohorts—Maria, John, and Sarah—with 24 fictional students each. Use the instructor avatar in the Review tab to switch cohorts.
+TinkerCue is a human-centered SwiftUI prototype for robotics and coding
+instructors. It organizes student lab submissions, pairs each answer with its
+rubric criterion, and supports teacher-controlled feedback without automating
+academic judgment.
 
-## Prototype workflow
+> All students, submissions, assessments, and responses are fictional.
+> The prototype uses in-memory data and connects to no real accounts or AI
+> services.
 
-- Shows the student upload experience for documents, audio, video, and photos.
-- Feeds a simulated student upload into the same instructor queue immediately.
-- Matches each submission to a roster entry.
-- Surfaces missing and late work for follow-up.
-- Checks for required components without treating alternate formats as deficient.
-- Gives students and instructors the same session brief, learning goals, submission expectations, and rubric language.
-- Keeps submission completeness separate from the instructor's assessment of quality.
-- Lets instructors open a complete fictional source submission before considering any flag.
-- Shows explainable, evidence-linked flags for instructor review.
-- Pairs each student answer with its matching rubric criterion so the instructor can read and score without switching screens.
-- Gives instructors a five-criterion rubric with teacher-selected ratings and evidence notes; automated checks never prefill it.
-- Uses a compact tab workflow on iPhone and a persistent queue-and-review split workspace on iPad and Mac Catalyst.
-- Keeps feedback private while it is a draft, shows the instructor an exact student preview, and requires an explicit publish action.
-- Freezes the published copy so later instructor edits remain private until they are deliberately republished.
-- Lets students acknowledge published feedback or submit a question, context, or challenge for the instructor to resolve.
+## Preview
 
-## Safeguards represented in the build
+![TinkerCue experience chooser](docs/images/tinkercue-overview.png)
 
-- Support preferences, language, age, disability, and home technology access are excluded from priority rules.
-- Every automated flag includes a visible source, explanation, and evidence.
-- Missing work prompts a check-in; it does not imply lack of participation or understanding.
-- The sample data is fictional and in-memory. Nothing is sent to an AI service.
-- The app clearly labels the work required before connecting real student data.
+![Student answer beside instructor rubric controls](docs/images/tinkercue-instructor-workspace.png)
 
-## Run
+## Core workflow
 
-1. Open `ReviewReady.xcodeproj` in Xcode.
-2. Select an iPhone simulator.
-3. Run the `ReviewReady` scheme.
+1. A student reviews the assignment brief and submits fictional work.
+2. TinkerCue matches the submission to the roster and organizes the queue.
+3. The instructor opens the original evidence.
+4. Each student answer appears beside its matching rubric expectation.
+5. The instructor selects every rating and records supporting evidence.
+6. Feedback remains private until the instructor previews and publishes it.
+7. The student can acknowledge, question, or challenge the published feedback.
+8. The instructor can resolve the response without erasing the student’s words.
 
-Start at the experience chooser. Select **Student experience** to review the session expectations, attach a sample file, and submit it; **See the teacher experience** continues directly into the instructor’s queue. The instructor workspace has three focused tabs: **Queue**, **Roster**, and **More**. Open a submission to read each student answer beside the corresponding rubric criterion, save the instructor’s assessment, draft feedback, preview the student-facing copy, and explicitly publish it. **Process tour** and **Safeguards** live under More instead of competing with daily instructor tasks.
+## Human-centered safeguards
 
-The deployment target is iOS 17.0. Unit tests cover the deterministic triage rules and can be run with **Product → Test**.
+- Automated checks organize evidence but never prefill or lower a rubric rating.
+- Submission completeness remains separate from the instructor’s assessment of
+  quality.
+- Support preferences, language, age, disability, and home technology access
+  are excluded from prioritization.
+- Every surfaced flag has a visible source, explanation, and evidence.
+- Missing work prompts a check-in rather than a judgment about participation or
+  understanding.
+- Published feedback is an immutable snapshot; later draft edits stay private
+  until the instructor republishes.
+
+## Adaptive experience
+
+- **iPhone:** focused Student, Queue, Roster, and More flows.
+- **iPad:** persistent queue beside the selected student’s review.
+- **Mac Catalyst:** desktop review workspace using the same SwiftUI code and
+  domain models.
+
+The bundled sample data contains three fictional instructor cohorts with 24
+students each, including empty, in-progress, completed, published, challenged,
+and resolved examples.
+
+## Requirements
+
+- macOS with Xcode 26 or newer
+- iOS 17.0 or newer for the app target
+- No third-party packages or service credentials
+
+## Run locally
+
+```bash
+git clone https://github.com/rudijetson/TinkerCue.git
+cd TinkerCue
+open TinkerCue.xcodeproj
+```
+
+Select the `TinkerCue` scheme and an iPhone or iPad simulator, then press
+**Run**. To demonstrate the complete loop, start with **Student experience**
+and continue into the instructor queue.
+
+## Test
+
+Run all tests with **Product → Test** in Xcode, or run the deterministic unit
+suite from Terminal:
+
+```bash
+xcodebuild \
+  -project TinkerCue.xcodeproj \
+  -scheme TinkerCue \
+  -destination 'platform=iOS Simulator,name=iPhone 17 Pro' \
+  -only-testing:TinkerCueTests \
+  test
+```
+
+GitHub Actions validates the project, runs the unit suite on an iOS Simulator,
+and builds the Mac Catalyst app for every pull request and push to `main`.
 
 ## Project structure
 
-- `Models/ReviewModels.swift` contains people, submissions, queue flags, and instructor decisions.
-- `Models/RubricModels.swift` contains assignment expectations, rating definitions, and saved rubric assessments.
-- `Models/FeedbackModels.swift` contains the immutable student-facing feedback snapshot and publication rules.
-- `Data/SampleData.swift` owns all fictional cohorts, submissions, decisions, and example rubrics.
-- `Services/ReviewTriageEngine.swift` performs deterministic queue triage; `ReviewStore.swift` owns in-memory app state.
-- `Views/InstructorWorkspaceView.swift` selects the compact or regular-width teacher layout without duplicating business logic.
-- `Views/AssignmentBriefView.swift` is the shared student/instructor reference and `StudentSubmissionViewer.swift` displays the fictional source work.
-- `Views/ComponentReviewWorkspace.swift` pairs each answer with instructor-owned rubric controls; `FeedbackViews.swift` handles preview, publication, student acknowledgement, and challenges.
+```text
+TinkerCue/
+├── TinkerCue.xcodeproj/       Shared project and TinkerCue scheme
+├── TinkerCue/
+│   ├── Assets.xcassets/       App icon and color assets
+│   ├── Data/                  Fictional cohorts and demonstration records
+│   ├── Models/                Submission, rubric, and feedback domains
+│   ├── Services/              In-memory store and deterministic triage
+│   └── Views/                 Adaptive student and instructor experiences
+├── TinkerCueTests/            Domain, triage, rubric, and feedback tests
+├── TinkerCueUITests/          End-to-end iPhone and iPad journeys
+└── docs/                      Workflow diagrams and repository images
+```
+
+The app’s review logic is intentionally separated from its SwiftUI
+presentation. `ReviewTriageEngine` is deterministic, `ReviewStore` owns
+in-memory state, and instructor-entered rubric and feedback records remain
+separate from automated component checks.
+
+## Supporting workflow diagrams
+
+- [`5d-workflow-slide.html`](docs/5d-workflow-slide.html) — 16:9 presentation
+  version
+- [`5d-workflow.html`](docs/5d-workflow.html) — expanded browser version
+
+## License
+
+TinkerCue is available under the [MIT License](LICENSE).

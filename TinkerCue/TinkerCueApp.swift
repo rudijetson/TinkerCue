@@ -1,7 +1,7 @@
 import SwiftUI
 
 @main
-struct ReviewReadyApp: App {
+struct TinkerCueApp: App {
     @State private var store = ReviewStore.preview
 
     var body: some Scene {

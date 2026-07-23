@@ -1,0 +1,52 @@
+name: Apple Platform CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: apple-platform-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-test:
+    name: Build and unit test
+    runs-on: macos-26
+    timeout-minutes: 30
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v6
+
+      - name: Show Xcode version
+        run: xcodebuild -version
+
+      - name: Validate Xcode project
+        run: plutil -lint TinkerCue.xcodeproj/project.pbxproj
+
+      - name: Run iOS unit tests
+        run: >
+          xcodebuild
+          -project TinkerCue.xcodeproj
+          -scheme TinkerCue
+          -destination 'platform=iOS Simulator,name=iPhone 17 Pro,OS=latest'
+          -derivedDataPath "$RUNNER_TEMP/TinkerCue-iOS"
+          CODE_SIGNING_ALLOWED=NO
+          -only-testing:TinkerCueTests
+          test
+
+      - name: Build Mac Catalyst app
+        run: >
+          xcodebuild
+          -project TinkerCue.xcodeproj
+          -scheme TinkerCue
+          -destination 'generic/platform=macOS,variant=Mac Catalyst'
+          -derivedDataPath "$RUNNER_TEMP/TinkerCue-Catalyst"
+          CODE_SIGNING_ALLOWED=NO
+          build
