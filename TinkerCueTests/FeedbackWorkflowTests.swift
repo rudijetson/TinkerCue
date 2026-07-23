@@ -1,5 +1,5 @@
 import XCTest
-@testable import ReviewReady
+@testable import TinkerCue
 
 @MainActor
 final class FeedbackWorkflowTests: XCTestCase {

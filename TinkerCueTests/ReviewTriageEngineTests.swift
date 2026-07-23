@@ -1,5 +1,5 @@
 import XCTest
-@testable import ReviewReady
+@testable import TinkerCue
 
 final class ReviewTriageEngineTests: XCTestCase {
     private let engine = ReviewTriageEngine()
