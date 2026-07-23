@@ -1,0 +1,636 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <title>5D Human-Centered Workflow Method — 16:9 Slide</title>
+    <script defer src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+    <style>
+        :root {
+            --navy: #2c3e50;
+            --teal: #607d86;
+            --teal-soft: #edf2f3;
+            --gold: #948b7d;
+            --gold-soft: #f2f0ec;
+            --green: #738a7b;
+            --green-soft: #edf2ee;
+            --canvas: #f7f7f5;
+            --muted: #69737d;
+            --border: #dce1e4;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            min-height: 100%;
+        }
+
+        body {
+            margin: 0;
+            background: #e9ecee;
+            color: var(--navy);
+            font-family:
+                Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont,
+                "SF Pro Display", "Segoe UI", sans-serif;
+        }
+
+        button,
+        a {
+            font: inherit;
+        }
+
+        .app {
+            display: grid;
+            grid-template-rows: auto minmax(0, 1fr);
+            min-height: 100vh;
+        }
+
+        .toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            min-height: 64px;
+            padding: 10px 20px;
+            border-bottom: 1px solid #d4d9dd;
+            background: rgb(255 255 255 / 94%);
+            box-shadow: 0 5px 20px rgb(44 62 80 / 6%);
+            backdrop-filter: blur(16px);
+            z-index: 2;
+        }
+
+        .toolbar-title {
+            min-width: 0;
+        }
+
+        .toolbar-title strong {
+            display: block;
+            font-size: 0.95rem;
+        }
+
+        .toolbar-title span {
+            display: block;
+            margin-top: 2px;
+            color: var(--muted);
+            font-size: 0.75rem;
+        }
+
+        .toolbar-actions {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .action {
+            min-height: 40px;
+            padding: 8px 13px;
+            border: 1px solid #c7ced3;
+            border-radius: 10px;
+            color: var(--navy);
+            background: white;
+            cursor: pointer;
+        }
+
+        .action:hover {
+            border-color: var(--teal);
+            background: var(--teal-soft);
+        }
+
+        .action:focus-visible {
+            outline: 3px solid var(--gold);
+            outline-offset: 2px;
+        }
+
+        .action.primary {
+            color: white;
+            border-color: var(--teal);
+            background: var(--teal);
+            font-weight: 750;
+        }
+
+        .stage {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 0;
+            padding: 24px;
+            overflow: auto;
+        }
+
+        .slide {
+            display: grid;
+            grid-template-rows: 21% 23% 41% 15%;
+            aspect-ratio: 16 / 9;
+            width: min(100%, calc((100vh - 112px) * 16 / 9));
+            max-height: calc(100vh - 112px);
+            overflow: hidden;
+            border: 1px solid rgb(44 62 80 / 10%);
+            border-radius: 10px;
+            background: var(--canvas);
+            box-shadow: 0 24px 68px rgb(44 62 80 / 16%);
+        }
+
+        .slide-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 30px;
+            padding: 3.4% 4.2% 2.1%;
+            color: white;
+            background: linear-gradient(118deg, #2c3e50, #405762);
+        }
+
+        .title-block {
+            min-width: 0;
+        }
+
+        .eyebrow {
+            margin: 0 0 0.35em;
+            color: #d9d4cb;
+            font-size: clamp(0.58rem, 0.78vw, 0.92rem);
+            font-weight: 850;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: clamp(1.6rem, 3vw, 3.7rem);
+            line-height: 0.98;
+            letter-spacing: -0.035em;
+        }
+
+        .principle {
+            max-width: 35%;
+            margin: 0;
+            color: rgb(255 255 255 / 82%);
+            font-size: clamp(0.65rem, 1.12vw, 1.3rem);
+            font-weight: 560;
+            line-height: 1.35;
+            text-align: right;
+        }
+
+        .diagram-region {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 0;
+            min-height: 0;
+            padding: 1.2% 4.2% 0.2%;
+            background: var(--canvas);
+        }
+
+        .diagram-shell {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 100%;
+            min-width: 0;
+            min-height: 0;
+        }
+
+        .mermaid {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 100%;
+        }
+
+        .mermaid svg {
+            display: block;
+            width: 100% !important;
+            height: 100% !important;
+            max-width: 100% !important;
+            max-height: 100% !important;
+        }
+
+        .loading,
+        .error-message {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 100%;
+            color: var(--muted);
+            font-size: clamp(0.7rem, 1vw, 1.15rem);
+            text-align: center;
+        }
+
+        .error-message {
+            display: none;
+            color: #8a311e;
+        }
+
+        .phase-guide {
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            align-items: stretch;
+            gap: 1.1%;
+            padding: 1% 4.2% 2%;
+            background: var(--canvas);
+        }
+
+        .phase-card {
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+            padding: 7% 7.5% 6.5%;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            background: rgb(255 255 255 / 82%);
+            box-shadow: 0 4px 14px rgb(44 62 80 / 4%);
+        }
+
+        .phase-name {
+            margin: 0 0 0.55em;
+            color: var(--teal);
+            font-size: clamp(0.5rem, 0.68vw, 0.82rem);
+            font-weight: 850;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+
+        .phase-question {
+            margin: 0;
+            color: var(--navy);
+            font-size: clamp(0.72rem, 1.15vw, 1.42rem);
+            font-weight: 800;
+            line-height: 1.12;
+            letter-spacing: -0.02em;
+        }
+
+        .phase-action {
+            margin: 0.7em 0 0;
+            color: var(--muted);
+            font-size: clamp(0.55rem, 0.75vw, 0.9rem);
+            font-weight: 520;
+            line-height: 1.32;
+        }
+
+        .phase-output {
+            margin: auto 0 0;
+            padding-top: 0.75em;
+            color: var(--navy);
+            font-size: clamp(0.5rem, 0.67vw, 0.8rem);
+            font-weight: 720;
+            line-height: 1.25;
+        }
+
+        .phase-output span {
+            display: block;
+            margin-bottom: 0.22em;
+            color: var(--gold);
+            font-size: 0.82em;
+            font-weight: 900;
+            letter-spacing: 0.09em;
+            text-transform: uppercase;
+        }
+
+        .validation-band {
+            display: grid;
+            grid-template-columns: 1.18fr 2.9fr 1.22fr;
+            align-items: center;
+            gap: 2.4%;
+            padding: 1.1% 4.2% 1.45%;
+            border-top: 1px solid #ddd9d2;
+            background: var(--gold-soft);
+        }
+
+        .validation-title {
+            margin: 0;
+            color: var(--navy);
+            font-size: clamp(0.58rem, 0.8vw, 0.98rem);
+            font-weight: 800;
+            line-height: 1.25;
+        }
+
+        .gates {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 2%;
+        }
+
+        .gate {
+            min-width: 0;
+            padding-left: 7%;
+            border-left: 3px solid var(--gold);
+        }
+
+        .gate strong {
+            display: block;
+            color: var(--navy);
+            font-size: clamp(0.52rem, 0.7vw, 0.84rem);
+        }
+
+        .gate span {
+            display: block;
+            margin-top: 0.2em;
+            color: var(--muted);
+            font-size: clamp(0.45rem, 0.61vw, 0.74rem);
+            line-height: 1.22;
+        }
+
+        .iteration-note {
+            margin: 0;
+            color: var(--teal);
+            font-size: clamp(0.5rem, 0.7vw, 0.84rem);
+            font-weight: 780;
+            line-height: 1.28;
+            text-align: right;
+        }
+
+        :fullscreen {
+            background: var(--canvas);
+        }
+
+        :fullscreen.slide {
+            width: 100vw;
+            height: 100vh;
+            max-height: none;
+            border: 0;
+            border-radius: 0;
+            box-shadow: none;
+        }
+
+        @page {
+            size: 13.333in 7.5in;
+            margin: 0;
+        }
+
+        @media print {
+            html,
+            body {
+                width: 13.333in;
+                height: 7.5in;
+                min-height: 0;
+                overflow: hidden;
+                background: white;
+            }
+
+            body {
+                print-color-adjust: exact;
+                -webkit-print-color-adjust: exact;
+            }
+
+            .app {
+                display: block;
+                width: 100%;
+                height: 100%;
+                min-height: 0;
+            }
+
+            .toolbar {
+                display: none;
+            }
+
+            .stage {
+                display: block;
+                width: 100%;
+                height: 100%;
+                padding: 0;
+                overflow: hidden;
+            }
+
+            .slide {
+                width: 13.333in;
+                height: 7.5in;
+                max-height: none;
+                border: 0;
+                border-radius: 0;
+                box-shadow: none;
+            }
+        }
+
+        @media (max-width: 760px) {
+            .toolbar {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .stage {
+                padding: 14px;
+            }
+
+            .slide {
+                width: 100%;
+                max-height: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="app">
+        <nav class="toolbar" aria-label="Slide controls">
+            <div class="toolbar-title">
+                <strong>16:9 slide preview</strong>
+                <span>Use PDF for the complete slide or SVG for the editable diagram.</span>
+            </div>
+            <div class="toolbar-actions">
+                <button class="action" id="downloadSvg" type="button">Download SVG</button>
+                <button class="action" id="printSlide" type="button">Print / PDF</button>
+                <button class="action primary" id="presentSlide" type="button">Present full screen</button>
+            </div>
+        </nav>
+
+        <main class="stage">
+            <article class="slide" id="slide" aria-label="5D Human-Centered Workflow Method slide">
+                <header class="slide-header">
+                    <div class="title-block">
+                        <p class="eyebrow">Human-centered workflow design</p>
+                        <h1>The 5D Workflow Method</h1>
+                    </div>
+                    <p class="principle">
+                        Humans define and validate the work. AI helps structure, analyze, prototype, and test it.
+                    </p>
+                </header>
+
+                <section class="diagram-region" aria-label="Five-phase workflow">
+                    <div class="diagram-shell">
+                        <div class="loading" id="loading">Rendering slide diagram…</div>
+                        <div class="error-message" id="errorMessage">
+                            Mermaid could not load. Confirm that the computer has internet access, then reload.
+                        </div>
+                        <div class="mermaid" id="diagram">
+flowchart LR
+    discuss["1. Discuss"] ==> document["2. Document"] ==> diagnose["3. Diagnose"] ==> design["4. Design"] ==> develop["5. Develop"]
+
+    classDef phase fill:#EDF2F3,stroke:#7F9299,color:#2C3E50,stroke-width:2px
+    class discuss,document,diagnose,design,develop phase
+                        </div>
+                    </div>
+                </section>
+
+                <section class="phase-guide" aria-label="Questions and outputs for each phase">
+                    <article class="phase-card">
+                        <p class="phase-name">1 · Discuss</p>
+                        <h2 class="phase-question">What actually happens?</h2>
+                        <p class="phase-action">Listen to the people doing the work and capture their lived experience.</p>
+                        <p class="phase-output"><span>Output</span>Conversation + problem brief</p>
+                    </article>
+
+                    <article class="phase-card">
+                        <p class="phase-name">2 · Document</p>
+                        <h2 class="phase-question">Is the workflow accurate?</h2>
+                        <p class="phase-action">Make actors, decisions, exceptions, inputs, and outputs explicit.</p>
+                        <p class="phase-output"><span>Output</span>Validated current-state workflow</p>
+                    </article>
+
+                    <article class="phase-card">
+                        <p class="phase-name">3 · Diagnose</p>
+                        <h2 class="phase-question">Where are friction and risk?</h2>
+                        <p class="phase-action">Separate repetitive work from judgment, agency, privacy, and safety.</p>
+                        <p class="phase-output"><span>Output</span>Opportunity + risk map</p>
+                    </article>
+
+                    <article class="phase-card">
+                        <p class="phase-name">4 · Design</p>
+                        <h2 class="phase-question">What should change?</h2>
+                        <p class="phase-action">Assign human and AI responsibilities and define the future workflow.</p>
+                        <p class="phase-output"><span>Output</span>Future-state workflow</p>
+                    </article>
+
+                    <article class="phase-card">
+                        <p class="phase-name">5 · Develop</p>
+                        <h2 class="phase-question">Does it work in practice?</h2>
+                        <p class="phase-action">Prototype, test with real cases, observe people, and refine.</p>
+                        <p class="phase-output"><span>Output</span>Tested prototype + evidence</p>
+                    </article>
+                </section>
+
+                <footer class="validation-band">
+                    <p class="validation-title">Humans validate before the work advances</p>
+                    <div class="gates" aria-label="Human validation gates">
+                        <div class="gate">
+                            <strong>Reality</strong>
+                            <span>Reflects actual work</span>
+                        </div>
+                        <div class="gate">
+                            <strong>Responsibility</strong>
+                            <span>Preserves agency and safety</span>
+                        </div>
+                        <div class="gate">
+                            <strong>Evidence</strong>
+                            <span>Works with real cases</span>
+                        </div>
+                    </div>
+                    <p class="iteration-note">New evidence returns the team to Discuss.</p>
+                </footer>
+            </article>
+        </main>
+    </div>
+
+    <script>
+        const slide = document.getElementById("slide");
+        const diagram = document.getElementById("diagram");
+        const loading = document.getElementById("loading");
+        const errorMessage = document.getElementById("errorMessage");
+        let diagramSvg;
+
+        async function initializeDiagram() {
+            try {
+                if (!window.mermaid) {
+                    throw new Error("Mermaid did not load");
+                }
+
+                window.mermaid.initialize({
+                    startOnLoad: false,
+                    securityLevel: "strict",
+                    theme: "base",
+                    flowchart: {
+                        curve: "linear",
+                        htmlLabels: false,
+                        useMaxWidth: true,
+                        nodeSpacing: 68,
+                        rankSpacing: 58
+                    },
+                    themeVariables: {
+                        background: "#F7F7F5",
+                        primaryColor: "#EDF2F3",
+                        primaryTextColor: "#2C3E50",
+                        primaryBorderColor: "#7F9299",
+                        lineColor: "#87939D",
+                        secondaryColor: "#F2F0EC",
+                        tertiaryColor: "#F1F3F4",
+                        clusterBkg: "#FFFFFF",
+                        clusterBorder: "#DCE1E4",
+                        edgeLabelBackground: "#FFFFFF",
+                        fontFamily: "Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif",
+                        fontSize: "24px"
+                    }
+                });
+
+                await window.mermaid.run({ nodes: [diagram] });
+                diagramSvg = diagram.querySelector("svg");
+
+                if (!diagramSvg) {
+                    throw new Error("Mermaid produced no SVG");
+                }
+
+                diagramSvg.removeAttribute("width");
+                diagramSvg.removeAttribute("height");
+                diagramSvg.setAttribute("preserveAspectRatio", "xMidYMid meet");
+                diagramSvg.setAttribute("role", "img");
+                diagramSvg.setAttribute(
+                    "aria-label",
+                    "A left-to-right workflow showing Discuss, Document, Diagnose, Design, and Develop."
+                );
+                loading.remove();
+            } catch (error) {
+                console.error(error);
+                loading.style.display = "none";
+                diagram.style.display = "none";
+                errorMessage.style.display = "flex";
+            }
+        }
+
+        document.getElementById("presentSlide").addEventListener("click", async () => {
+            if (document.fullscreenElement) {
+                await document.exitFullscreen();
+            } else {
+                await slide.requestFullscreen();
+            }
+        });
+
+        document.getElementById("printSlide").addEventListener("click", () => {
+            window.print();
+        });
+
+        document.getElementById("downloadSvg").addEventListener("click", () => {
+            if (!diagramSvg) return;
+
+            const clone = diagramSvg.cloneNode(true);
+            clone.setAttribute("xmlns", "http://www.w3.org/2000/svg");
+            const source = `<?xml version="1.0" encoding="UTF-8"?>\n${new XMLSerializer().serializeToString(clone)}`;
+            const blob = new Blob([source], { type: "image/svg+xml;charset=utf-8" });
+            const url = URL.createObjectURL(blob);
+            const download = document.createElement("a");
+            download.href = url;
+            download.download = "5d-human-centered-workflow.svg";
+            document.body.appendChild(download);
+            download.click();
+            download.remove();
+            URL.revokeObjectURL(url);
+        });
+
+        document.addEventListener("keydown", (event) => {
+            if (event.key.toLowerCase() === "p" && !event.metaKey && !event.ctrlKey) {
+                event.preventDefault();
+                slide.requestFullscreen();
+            }
+
+            if (event.key === "Escape" && document.fullscreenElement) {
+                document.exitFullscreen();
+            }
+        });
+
+        window.addEventListener("load", initializeDiagram);
+    </script>
+</body>
+</html>

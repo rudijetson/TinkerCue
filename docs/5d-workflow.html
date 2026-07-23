@@ -1,0 +1,550 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <title>5D Human-Centered Workflow Method</title>
+    <script defer src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+    <style>
+        :root {
+            --navy: #142b47;
+            --teal: #177a73;
+            --teal-soft: #e1f5f2;
+            --gold: #e8a43b;
+            --gold-soft: #fff2d9;
+            --green-soft: #e4f6e8;
+            --canvas: #f7f6f1;
+            --panel: #ffffff;
+            --muted: #5f6978;
+            --border: #d8dde5;
+            --shadow: 0 18px 50px rgb(20 43 71 / 12%);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            height: 100%;
+        }
+
+        body {
+            margin: 0;
+            overflow: hidden;
+            background: var(--canvas);
+            color: var(--navy);
+            font-family:
+                Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont,
+                "SF Pro Display", "Segoe UI", sans-serif;
+        }
+
+        button {
+            font: inherit;
+        }
+
+        .presentation {
+            display: grid;
+            grid-template-rows: auto minmax(0, 1fr) auto;
+            height: 100%;
+        }
+
+        .masthead {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 28px;
+            padding: 24px 32px;
+            color: white;
+            background:
+                radial-gradient(circle at 86% 20%, rgb(23 122 115 / 80%), transparent 34%),
+                linear-gradient(120deg, var(--navy), #0d5261);
+            box-shadow: 0 8px 30px rgb(20 43 71 / 18%);
+            z-index: 2;
+        }
+
+        .title-block {
+            min-width: 0;
+        }
+
+        .eyebrow {
+            margin: 0 0 6px;
+            color: #ffc25c;
+            font-size: 0.78rem;
+            font-weight: 800;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: clamp(1.45rem, 2.7vw, 2.25rem);
+            line-height: 1.08;
+        }
+
+        .subtitle {
+            margin: 7px 0 0;
+            color: rgb(255 255 255 / 76%);
+            font-size: clamp(0.82rem, 1.35vw, 1rem);
+        }
+
+        .controls {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            flex-wrap: wrap;
+            gap: 8px;
+            flex: 0 0 auto;
+        }
+
+        .control {
+            min-width: 42px;
+            min-height: 42px;
+            padding: 9px 13px;
+            border: 1px solid rgb(255 255 255 / 28%);
+            border-radius: 12px;
+            color: white;
+            background: rgb(255 255 255 / 10%);
+            cursor: pointer;
+            transition:
+                background 140ms ease,
+                transform 140ms ease;
+        }
+
+        .control:hover {
+            background: rgb(255 255 255 / 20%);
+        }
+
+        .control:active {
+            transform: translateY(1px);
+        }
+
+        .control:focus-visible {
+            outline: 3px solid #ffc25c;
+            outline-offset: 2px;
+        }
+
+        .control.primary {
+            color: var(--navy);
+            border-color: #ffc25c;
+            background: #ffc25c;
+            font-weight: 750;
+        }
+
+        .zoom-level {
+            min-width: 58px;
+            color: rgb(255 255 255 / 82%);
+            font-size: 0.84rem;
+            font-variant-numeric: tabular-nums;
+            text-align: center;
+        }
+
+        .viewport {
+            position: relative;
+            min-height: 0;
+            overflow: auto;
+            overscroll-behavior: contain;
+            background-color: var(--canvas);
+            background-image:
+                linear-gradient(rgb(20 43 71 / 3%) 1px, transparent 1px),
+                linear-gradient(90deg, rgb(20 43 71 / 3%) 1px, transparent 1px);
+            background-size: 30px 30px;
+            scrollbar-color: rgb(23 122 115 / 45%) transparent;
+        }
+
+        .diagram-frame {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 100%;
+            min-height: 100%;
+            padding: 54px;
+        }
+
+        .diagram-card {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 34px;
+            border: 1px solid var(--border);
+            border-radius: 26px;
+            background: var(--panel);
+            box-shadow: var(--shadow);
+        }
+
+        .mermaid svg {
+            display: block;
+            max-width: none !important;
+            height: auto;
+        }
+
+        .loading,
+        .error-message {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-width: min(720px, 72vw);
+            min-height: 280px;
+            padding: 36px;
+            color: var(--muted);
+            font-size: 1rem;
+            line-height: 1.6;
+            text-align: center;
+        }
+
+        .error-message {
+            display: none;
+            color: #8a311e;
+        }
+
+        .footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+            min-height: 58px;
+            padding: 11px 28px;
+            border-top: 1px solid var(--border);
+            background: rgb(255 255 255 / 92%);
+            color: var(--muted);
+            font-size: 0.78rem;
+            backdrop-filter: blur(18px);
+        }
+
+        .legend {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .legend-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .swatch {
+            width: 13px;
+            height: 13px;
+            border: 2px solid;
+            border-radius: 4px;
+        }
+
+        .swatch.phase {
+            border-color: var(--teal);
+            background: var(--teal-soft);
+        }
+
+        .swatch.gate {
+            border-color: var(--gold);
+            background: var(--gold-soft);
+            transform: rotate(45deg) scale(0.82);
+        }
+
+        .swatch.outcome {
+            border-color: #4d9d5a;
+            border-radius: 999px;
+            background: var(--green-soft);
+        }
+
+        .keyboard-help {
+            white-space: nowrap;
+        }
+
+        kbd {
+            padding: 2px 6px;
+            border: 1px solid #c7ccd4;
+            border-bottom-width: 2px;
+            border-radius: 5px;
+            color: var(--navy);
+            background: white;
+            font: inherit;
+            font-weight: 700;
+        }
+
+        :fullscreen .masthead {
+            padding-top: max(24px, env(safe-area-inset-top));
+        }
+
+        @media (max-width: 820px) {
+            .masthead {
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 16px;
+                padding: 20px;
+            }
+
+            .controls {
+                justify-content: flex-start;
+            }
+
+            .diagram-frame {
+                padding: 30px;
+            }
+
+            .diagram-card {
+                padding: 22px;
+            }
+
+            .footer {
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 9px;
+                padding: 12px 18px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                transition: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="presentation">
+        <header class="masthead">
+            <div class="title-block">
+                <p class="eyebrow">Human-centered workflow design</p>
+                <h1>5D Workflow Method</h1>
+                <p class="subtitle">Humans define and validate the work. AI helps structure, analyze, prototype, and test it.</p>
+            </div>
+
+            <div class="controls" aria-label="Diagram controls">
+                <button class="control" id="zoomOut" type="button" aria-label="Zoom out">−</button>
+                <output class="zoom-level" id="zoomLevel" aria-live="polite">100%</output>
+                <button class="control" id="zoomIn" type="button" aria-label="Zoom in">+</button>
+                <button class="control" id="resetZoom" type="button">Reset</button>
+                <button class="control" id="fitDiagram" type="button">Fit</button>
+                <button class="control primary" id="present" type="button">Full screen</button>
+            </div>
+        </header>
+
+        <main class="viewport" id="viewport" aria-label="5D human-centered workflow diagram">
+            <div class="diagram-frame">
+                <section class="diagram-card" aria-label="Workflow flowchart">
+                    <div class="loading" id="loading">Rendering the workflow…</div>
+                    <div class="error-message" id="errorMessage">
+                        The diagram could not load. This presentation uses Mermaid from a web CDN, so confirm that the computer has an internet connection and reload the page.
+                    </div>
+                    <div class="mermaid" id="diagram">
+flowchart LR
+    conversation(["Real work conversation"])
+    discuss["1. Discuss"]
+    transcript["Transcript and problem brief"]
+    document["2. Document"]
+    reality{"Workflow accurate?"}
+    diagnose["3. Diagnose"]
+    riskMap["Opportunity and risk map"]
+    design["4. Design"]
+    responsibility{"Authority preserved?"}
+    develop["5. Develop"]
+    evidence{"Evidence sufficient?"}
+    outcome(["Validated workflow and prototype"])
+    observe["Observe real use"]
+
+    conversation --> discuss
+    discuss --> transcript
+    transcript --> document
+    document --> reality
+    reality -->|"Yes"| diagnose
+    reality -->|"No, refine"| discuss
+    diagnose --> riskMap
+    riskMap --> design
+    design --> responsibility
+    responsibility -->|"Yes"| develop
+    responsibility -->|"No, revise"| diagnose
+    develop --> evidence
+    evidence -->|"Yes"| outcome
+    evidence -->|"No, iterate"| design
+    outcome --> observe
+    observe -.->|"New evidence"| discuss
+
+    classDef phase fill:#E1F5F2,stroke:#177A73,color:#142B47,stroke-width:2px
+    classDef gate fill:#FFF2D9,stroke:#E8A43B,color:#142B47,stroke-width:2px
+    classDef artifact fill:#F0F2F5,stroke:#98A1AD,color:#142B47
+    classDef success fill:#E4F6E8,stroke:#4D9D5A,color:#142B47,stroke-width:2px
+
+    class discuss,document,diagnose,design,develop phase
+    class reality,responsibility,evidence gate
+    class transcript,riskMap,observe artifact
+    class outcome success
+                    </div>
+                </section>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <div class="legend" aria-label="Diagram legend">
+                <span class="legend-item"><span class="swatch phase" aria-hidden="true"></span>5D phase</span>
+                <span class="legend-item"><span class="swatch gate" aria-hidden="true"></span>Human validation gate</span>
+                <span class="legend-item"><span class="swatch outcome" aria-hidden="true"></span>Validated outcome</span>
+            </div>
+            <div class="keyboard-help">
+                Shortcuts:
+                <kbd>+</kbd>/<kbd>−</kbd> zoom,
+                <kbd>F</kbd> fit,
+                <kbd>0</kbd> reset
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        const viewport = document.getElementById("viewport");
+        const diagram = document.getElementById("diagram");
+        const loading = document.getElementById("loading");
+        const errorMessage = document.getElementById("errorMessage");
+        const zoomLevel = document.getElementById("zoomLevel");
+        const presentButton = document.getElementById("present");
+
+        let diagramSvg;
+        let baseWidth = 0;
+        let baseHeight = 0;
+        let scale = 1;
+        let isFitted = true;
+
+        const clamp = (value, minimum, maximum) =>
+            Math.min(Math.max(value, minimum), maximum);
+
+        function updateScale(nextScale, fitted = false) {
+            if (!diagramSvg || !baseWidth || !baseHeight) return;
+
+            scale = clamp(nextScale, 0.45, 2.5);
+            isFitted = fitted;
+            diagramSvg.style.width = `${Math.round(baseWidth * scale)}px`;
+            diagramSvg.style.height = `${Math.round(baseHeight * scale)}px`;
+            zoomLevel.value = `${Math.round(scale * 100)}%`;
+        }
+
+        function fitToViewport() {
+            if (!diagramSvg || !baseWidth || !baseHeight) return;
+
+            const horizontalRoom = Math.max(viewport.clientWidth - 150, 320);
+            const verticalRoom = Math.max(viewport.clientHeight - 120, 220);
+            const fitScale = Math.min(
+                horizontalRoom / baseWidth,
+                verticalRoom / baseHeight,
+                1.35
+            );
+
+            updateScale(fitScale, true);
+            viewport.scrollTo({ top: 0, left: 0 });
+        }
+
+        function changeScale(amount) {
+            updateScale(scale + amount);
+        }
+
+        async function initializeDiagram() {
+            try {
+                if (!window.mermaid) {
+                    throw new Error("Mermaid did not load");
+                }
+
+                window.mermaid.initialize({
+                    startOnLoad: false,
+                    securityLevel: "strict",
+                    theme: "base",
+                    flowchart: {
+                        curve: "basis",
+                        htmlLabels: false,
+                        useMaxWidth: false
+                    },
+                    themeVariables: {
+                        background: "#F7F6F1",
+                        primaryColor: "#E1F5F2",
+                        primaryTextColor: "#142B47",
+                        primaryBorderColor: "#177A73",
+                        lineColor: "#617083",
+                        secondaryColor: "#FFF2D9",
+                        tertiaryColor: "#F0F2F5",
+                        edgeLabelBackground: "#FFFFFF",
+                        fontFamily: "Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif",
+                        fontSize: "18px"
+                    }
+                });
+
+                await window.mermaid.run({ nodes: [diagram] });
+                diagramSvg = diagram.querySelector("svg");
+
+                if (!diagramSvg) {
+                    throw new Error("Mermaid produced no SVG");
+                }
+
+                const viewBox = diagramSvg.viewBox.baseVal;
+                baseWidth = viewBox.width || diagramSvg.getBoundingClientRect().width;
+                baseHeight = viewBox.height || diagramSvg.getBoundingClientRect().height;
+                diagramSvg.removeAttribute("width");
+                diagramSvg.removeAttribute("height");
+                diagramSvg.setAttribute("role", "img");
+                diagramSvg.setAttribute(
+                    "aria-label",
+                    "The 5D workflow: Discuss, Document, Diagnose, Design, and Develop, with human validation gates and an iteration loop."
+                );
+
+                loading.remove();
+                fitToViewport();
+            } catch (error) {
+                console.error(error);
+                loading.style.display = "none";
+                diagram.style.display = "none";
+                errorMessage.style.display = "flex";
+            }
+        }
+
+        document.getElementById("zoomOut").addEventListener("click", () => changeScale(-0.1));
+        document.getElementById("zoomIn").addEventListener("click", () => changeScale(0.1));
+        document.getElementById("resetZoom").addEventListener("click", () => updateScale(1));
+        document.getElementById("fitDiagram").addEventListener("click", fitToViewport);
+
+        presentButton.addEventListener("click", async () => {
+            if (document.fullscreenElement) {
+                await document.exitFullscreen();
+            } else {
+                await document.documentElement.requestFullscreen();
+            }
+        });
+
+        document.addEventListener("fullscreenchange", () => {
+            presentButton.textContent = document.fullscreenElement ? "Exit full screen" : "Full screen";
+            window.setTimeout(fitToViewport, 80);
+        });
+
+        document.addEventListener("keydown", (event) => {
+            if (event.metaKey || event.ctrlKey || event.altKey) return;
+
+            switch (event.key.toLowerCase()) {
+            case "+":
+            case "=":
+                event.preventDefault();
+                changeScale(0.1);
+                break;
+            case "-":
+                event.preventDefault();
+                changeScale(-0.1);
+                break;
+            case "0":
+                event.preventDefault();
+                updateScale(1);
+                break;
+            case "f":
+                event.preventDefault();
+                fitToViewport();
+                break;
+            }
+        });
+
+        window.addEventListener("resize", () => {
+            if (isFitted) fitToViewport();
+        });
+
+        window.addEventListener("load", initializeDiagram);
+    </script>
+</body>
+</html>
